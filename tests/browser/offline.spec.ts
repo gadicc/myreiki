@@ -1,4 +1,5 @@
 import { expect, test } from "./fixtures";
+import { saveOnline } from "./save";
 
 test("offline save, cold reload, sign-out fence, account switch and same-owner recovery", async ({
   page,
@@ -13,7 +14,7 @@ test("offline save, cold reload, sign-out fence, account switch and same-owner r
   await page
     .getByRole("textbox", { name: "Notes", exact: true })
     .fill("初回\nSynthetic only 🌱");
-  await page.getByRole("button", { name: "Submit", exact: true }).click();
+  await saveOnline(page.getByRole("button", { name: "Submit", exact: true }));
   await expect(page).toHaveURL(/practice\/edit\/[a-f\d-]{36}$/);
   const recordPath = new URL(page.url()).pathname;
   await expect(page.getByText(/changes? saved on this device/)).toHaveCount(0);

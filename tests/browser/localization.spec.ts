@@ -1,6 +1,7 @@
 import superjson from "superjson";
 import type { Snapshot } from "../../src/data/model";
 import { expect, test } from "./fixtures";
+import { saveOnline } from "./save";
 
 test("server language negotiation and saved preference", async ({
   request,
@@ -61,7 +62,7 @@ test("language changes retain drafts, validation, offline edits and cold reloads
     }),
   ).toBeVisible();
   await page.getByRole("textbox", { name: "国コード", exact: true }).fill("JP");
-  await page.getByRole("button", { name: "保存", exact: true }).click();
+  await saveOnline(page.getByRole("button", { name: "保存", exact: true }));
   await expect(page).toHaveURL(/practice\/edit\/[a-f\d-]{36}$/);
   const id = new URL(page.url()).pathname.split("/").at(-1)!;
   await expect(

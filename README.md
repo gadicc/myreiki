@@ -6,7 +6,7 @@ schema retains generic treatments for future modalities.
 The working tree now uses Next.js 16, React 19, MUI 9, Better Auth, Valibot with
 React Hook Form, Neon/PostgreSQL and an owner-scoped Dexie offline store. Bun
 1.5.0 manages dependencies, tasks, quality checks and unit tests.
-Node 24 runs the server. Loom 2.2.0 supplies
+Node 24 runs the server. Loom 2.8.0 supplies
 shared auth, database, PWA, Lingui tooling and client identity primitives.
 
 Production is live at [www.myreiki.app](https://www.myreiki.app) on the modern
@@ -45,8 +45,8 @@ PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/chromium bun run test:browser
 ```
 
 Use `bun run format` before `bun run check`. The gate includes `bun run lint`
-and `bun run format:check`. The lint script also checks JSON and JSONC for
-duplicate keys. After `bun run schema:gen` format generated
+and `bun run format:check`. The lint script uses `loom quality json` to check
+JSON and JSONC for duplicate keys. After `bun run schema:gen` format generated
 TypeScript and inspect its diff. For VS Code install the recommended Simple
 LSP Client, ensure Bun 1.5.0 is on the editor PATH and reload. Save uses
 `bun fmt` on the whole file. Use the **Bun: lint** task for Problems.
@@ -59,6 +59,11 @@ Bun loads the shared Lingui transform via `tests/bun-preload.mjs`.
 Keep Playwright separate and run production scripts with Node.
 
 The browser harness refuses every database except the approved synthetic root.
+If DNS works but Node returns `ETIMEDOUT` during address selection, try
+`NODE_OPTIONS=--network-family-autoselection-attempt-timeout=7000` for that
+test invocation only. Verify the configured target, connection and TLS
+hostname first. Keep the fixture, TLS policy and Playwright timeouts intact.
+
 Its test-only Better Auth instance creates session cookies without adding
 production HTTP bypasses. `/dev-login` is separately opt-in, development-only
 and loopback-only. The operator confirmed real Google sign-in locally and on the production domain.
