@@ -7,8 +7,8 @@
     "build": "bun run i18n:compile && (next build && bun run pwa:build)",
     "start": "next start",
     "lint": "bun scripts/require-bun.mjs && bun lint --no-script . && bun scripts/lint-json.ts",
-    "test": "bun run i18n:compile && vitest run",
-    "test:watch": "bun run i18n:compile && vitest",
+    "test": "bun scripts/require-bun.mjs && bun run i18n:compile && bun test --isolate --parallel=4 --no-env-file",
+    "test:watch": "bun scripts/require-bun.mjs && bun run i18n:compile && bun test --isolate --no-env-file --watch",
     "typecheck": "bun run i18n:compile && next typegen && tsc --noEmit --incremental false",
     "loom": "loom",
     "format": "bun scripts/require-bun.mjs && bun fmt --no-script --write .",
@@ -25,6 +25,7 @@
     "test:browser": "loom env -- playwright test",
     "i18n:extract": "bunx --package @lingui/cli lingui extract --clean",
     "i18n:compile": "bunx --package @lingui/cli lingui compile",
+    "test:vitest": "bun run i18n:compile && vitest run",
     "format:check": "bun scripts/require-bun.mjs && bun fmt --no-script --check ."
   },
   "dependencies": {

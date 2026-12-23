@@ -4,3 +4,8 @@ env = false
 [install]
 linker = "isolated"
 globalStore = false
+
+[test]
+root = "./tests"
+preload = ["./tests/bun-preload.mjs"]
+pathIgnorePatterns = ["tests/browser/**", "browser/**"]

@@ -5,7 +5,7 @@ schema retains generic treatments for future modalities.
 
 The working tree now uses Next.js 16, React 19, MUI 9, Better Auth, Valibot with
 React Hook Form, Neon/PostgreSQL and an owner-scoped Dexie offline store. Bun
-1.5.0 manages dependencies, tasks and quality checks.
+1.5.0 manages dependencies, tasks, quality checks and unit tests.
 Node 24 runs the server. Loom 2.2.0 supplies
 shared auth, database, PWA, Lingui tooling and client identity primitives.
 
@@ -51,6 +51,12 @@ TypeScript and inspect its diff. For VS Code install the recommended Simple
 LSP Client, ensure Bun 1.5.0 is on the editor PATH and reload. Save uses
 `bun fmt` on the whole file. Use the **Bun: lint** task for Problems.
 Keep import organization and automatic fixes off to protect bootstrap order.
+
+Use `bun run test` for isolated native tests with four workers, or
+`bun run test:watch` during development. Both compile translations first.
+Keep Vitest imports and run `bun run test:vitest` to compare on Node.
+Bun loads the shared Lingui transform via `tests/bun-preload.mjs`.
+Keep Playwright separate and run production scripts with Node.
 
 The browser harness refuses every database except the approved synthetic root.
 Its test-only Better Auth instance creates session cookies without adding

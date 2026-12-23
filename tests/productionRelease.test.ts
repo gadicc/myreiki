@@ -21,7 +21,8 @@ it("reports an acquisition failure phase without disclosing transport details", 
       { mode: 0o600 },
     );
     const result = spawnSync(
-      process.execPath,
+      // Keep the production Node runtime even when Bun runs this test.
+      "node",
       [
         "--import",
         hook,
@@ -32,6 +33,7 @@ it("reports an acquisition failure phase without disclosing transport details", 
         encoding: "utf8",
         timeout: 10_000,
         env: {
+          PATH: process.env.PATH,
           NODE_ENV: "test",
           GITHUB_ACTIONS: "true",
           ACTIONS_ID_TOKEN_REQUEST_URL:
