@@ -1,0 +1,35 @@
+{
+  "plugins": ["typescript", "react"],
+  "categories": {
+    "correctness": "off"
+  },
+  "rules": {
+    "typescript/no-explicit-any": "error",
+    "no-dupe-keys": "error",
+    "no-unused-vars": [
+      "warn",
+      {
+        "ignoreRestSiblings": true,
+        "argsIgnorePattern": "^_",
+        "varsIgnorePattern": "^_"
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["src/**/*.ts", "src/**/*.tsx"],
+      "rules": {
+        "react/rules-of-hooks": "error"
+      }
+    }
+  ],
+  "ignorePatterns": [
+    "public/**",
+    "drizzle/meta/**",
+    "src/db/valibot/generated/**",
+    ".agents/**",
+    ".loom/**",
+    "node_modules/**",
+    ".next/**"
+  ]
+}

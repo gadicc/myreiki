@@ -5,7 +5,8 @@ schema retains generic treatments for future modalities.
 
 The working tree now uses Next.js 16, React 19, MUI 9, Better Auth, Valibot with
 React Hook Form, Neon/PostgreSQL and an owner-scoped Dexie offline store. Bun
-1.4.3 manages dependencies and tasks; Node 24 runs the server. Loom 2.2.0 supplies
+1.5.0 manages dependencies, tasks and quality checks.
+Node 24 runs the server. Loom 2.2.0 supplies
 shared auth, database, PWA, Lingui tooling and client identity primitives.
 
 Production is live at [www.myreiki.app](https://www.myreiki.app) on the modern
@@ -42,6 +43,14 @@ bun run check:production
 # After a production build, with a compatible Chromium installed:
 PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/chromium bun run test:browser
 ```
+
+Use `bun run format` before `bun run check`. The gate includes `bun run lint`
+and `bun run format:check`. The lint script also checks JSON and JSONC for
+duplicate keys. After `bun run schema:gen` format generated
+TypeScript and inspect its diff. For VS Code install the recommended Simple
+LSP Client, ensure Bun 1.5.0 is on the editor PATH and reload. Save uses
+`bun fmt` on the whole file. Use the **Bun: lint** task for Problems.
+Keep import organization and automatic fixes off to protect bootstrap order.
 
 The browser harness refuses every database except the approved synthetic root.
 Its test-only Better Auth instance creates session cookies without adding

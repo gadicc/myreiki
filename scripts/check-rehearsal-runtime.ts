@@ -90,7 +90,9 @@ async function main() {
     for (const owner of plan.users) {
       const context = await browser.newContext({ serviceWorkers: "block" });
       try {
-        const cookies = await (await auth.$context).test.getCookies({
+        const cookies = await (
+          await auth.$context
+        ).test.getCookies({
           userId: owner.id!,
           domain: "127.0.0.1",
         });

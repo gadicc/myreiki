@@ -1,2 +1,6 @@
+# Next and loom env own environment loading.
+env = false
+
 [install]
 linker = "isolated"
+globalStore = false

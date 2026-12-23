@@ -16,7 +16,10 @@ const timestamps = () => ({
   createdAt: instant("created_at").notNull().defaultNow(),
   updatedAt: instant("updated_at").notNull().defaultNow(),
 });
-const id = () => uuid("id").primaryKey().default(sql`uuid_generate_v7()`);
+const id = () =>
+  uuid("id")
+    .primaryKey()
+    .default(sql`uuid_generate_v7()`);
 
 /** Future SQL identity. Mongo remains authoritative until the rehearsed cutover. */
 export const user = pgTable(

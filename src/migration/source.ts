@@ -51,7 +51,7 @@ export function decodeFrames(
   const bytes = Buffer.from(input);
   const rows: SourceRow[] = [];
   const seen = new Set<string>();
-  for (let offset = 0; offset < bytes.length; ) {
+  for (let offset = 0; offset < bytes.length;) {
     if (offset + 4 > bytes.length) throw new Error("Truncated BSON frame");
     const length = bytes.readInt32LE(offset);
     if (

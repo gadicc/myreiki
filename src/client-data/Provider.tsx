@@ -90,10 +90,10 @@ export function PracticeDataProvider({
   const owner = view && activeClientDataOwner(view.identity);
   const permitted = Boolean(
     owner &&
-      !hidden &&
-      (fence === 0 ||
-        (view!.identity.explicitSignOutRevision >= fence &&
-          view!.identity.revision > view!.identity.explicitSignOutRevision)),
+    !hidden &&
+    (fence === 0 ||
+      (view!.identity.explicitSignOutRevision >= fence &&
+        view!.identity.revision > view!.identity.explicitSignOutRevision)),
   );
   const binding = permitted
     ? { owner: owner!, revision: view!.identity.revision }

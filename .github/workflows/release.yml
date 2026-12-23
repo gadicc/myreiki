@@ -33,7 +33,7 @@ jobs:
           node-version: 24.21.0
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
         with:
-          bun-version: 1.4.3
+          bun-version: 1.5.0
       - name: Install locked dependencies and restore managed links
         run: |
           bun install --frozen-lockfile --ignore-scripts
@@ -131,7 +131,7 @@ jobs:
           node-version: 24.21.0
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
         with:
-          bun-version: 1.4.3
+          bun-version: 1.5.0
       - run: bun install --frozen-lockfile --ignore-scripts
       - name: Resolve and verify the protected immutable live artifact
         id: target
@@ -159,7 +159,7 @@ jobs:
           node-version: 24.21.0
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
         with:
-          bun-version: 1.4.3
+          bun-version: 1.5.0
       - run: bun install --frozen-lockfile --ignore-scripts
       - name: Reject an identity without the required GitHub environment
         env:

@@ -6,13 +6,13 @@
     "dev": "bun run i18n:compile && next dev --port 3006",
     "build": "bun run i18n:compile && (next build && bun run pwa:build)",
     "start": "next start",
-    "lint": "biome check .",
+    "lint": "bun scripts/require-bun.mjs && bun lint --no-script . && bun scripts/lint-json.ts",
     "test": "bun run i18n:compile && vitest run",
     "test:watch": "bun run i18n:compile && vitest",
     "typecheck": "bun run i18n:compile && next typegen && tsc --noEmit --incremental false",
     "loom": "loom",
-    "format": "biome check --write .",
-    "check": "bun run lint && bun run typecheck && bun run test && bun run loom:check",
+    "format": "bun scripts/require-bun.mjs && bun fmt --no-script --write .",
+    "check": "bun run lint && bun run format:check && bun run typecheck && bun run test && bun run loom:check",
     "loom:check": "loom check",
     "pwa:build": "NO_UPDATE_NOTIFIER=1 node node_modules/@serwist/cli/dist/bin.mjs build serwist.config.mjs",
     "db:fixtures": "loom db fixtures",
@@ -24,7 +24,8 @@
     "check:production": "bun run check && loom check --production",
     "test:browser": "loom env -- playwright test",
     "i18n:extract": "bunx --package @lingui/cli lingui extract --clean",
-    "i18n:compile": "bunx --package @lingui/cli lingui compile"
+    "i18n:compile": "bunx --package @lingui/cli lingui compile",
+    "format:check": "bun scripts/require-bun.mjs && bun fmt --no-script --check ."
   },
   "dependencies": {
     "@emotion/cache": "^11.14.0",
@@ -62,7 +63,6 @@
   },
   "devDependencies": {
     "@babel/core": "^7",
-    "@biomejs/biome": "2.5.15",
     "@electric-sql/pglite": "^0.5.8",
     "@lingui/babel-plugin-lingui-macro": "6.10.0",
     "@lingui/cli": "^6.5.0",
@@ -93,7 +93,7 @@
   "browser": {
     "crypto": false
   },
-  "packageManager": "bun@1.4.3",
+  "packageManager": "bun@1.5.0",
   "engines": {
     "node": ">=24 <25"
   },

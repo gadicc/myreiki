@@ -16,7 +16,9 @@ import { user } from "./auth";
 import { uuidV7Check } from "./ids";
 
 const recordFields = () => ({
-  id: uuid("id").primaryKey().default(sql`uuid_generate_v7()`),
+  id: uuid("id")
+    .primaryKey()
+    .default(sql`uuid_generate_v7()`),
   version: bigint("version", { mode: "number" }).notNull().default(1),
   deletedAt: timestamp("deleted_at", { withTimezone: true }),
 });

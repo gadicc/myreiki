@@ -51,7 +51,9 @@ export const test = base.extend<{
           set: { admin: false, practitioner: true },
         })
         .returning();
-      const cookies = await (await auth.$context).test.getCookies({
+      const cookies = await (
+        await auth.$context
+      ).test.getCookies({
         userId: owner.id,
         domain: "127.0.0.1",
       });

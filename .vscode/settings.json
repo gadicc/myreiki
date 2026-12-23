@@ -1,0 +1,34 @@
+{
+  "biome.enabled": false,
+  "oxc.enable": false,
+  "editor.codeActionsOnSave": {
+    "source.fixAll": "never",
+    "source.organizeImports": "never",
+    "source.fixAll.biome": "never",
+    "source.organizeImports.biome": "never",
+    "source.fixAll.oxc": "never",
+    "source.format.oxc": "never"
+  },
+  "simpleLspClient.formatters": {
+    "bun": {
+      "cmd": ["bun", "fmt", "--no-script", "--stdin-filepath", "${file}"],
+      "filetypes": [
+        "javascript",
+        "javascriptreact",
+        "typescript",
+        "typescriptreact",
+        "json",
+        "jsonc",
+        "markdown",
+        "yaml",
+        "toml",
+        "css"
+      ]
+    }
+  },
+  "[javascript][javascriptreact][typescript][typescriptreact][json][jsonc][markdown][yaml][toml][css]": {
+    "editor.defaultFormatter": "wdomitrz.simple-lsp-client",
+    "editor.formatOnSave": true,
+    "editor.formatOnSaveMode": "file"
+  }
+}

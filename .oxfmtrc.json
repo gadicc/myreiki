@@ -1,0 +1,38 @@
+{
+  "sortPackageJson": false,
+  "embeddedLanguageFormatting": "off",
+  "sortImports": {
+    "sortSideEffects": false,
+    "partitionByNewline": true,
+    "partitionByComment": true,
+    "newlinesBetween": false
+  },
+  "ignorePatterns": [
+    "public/**",
+    "drizzle/meta/**",
+    "plans/**",
+    "bun.lock",
+    "yarn.lock",
+    ".agents/**",
+    ".loom/**",
+    "node_modules/**",
+    ".next/**",
+    "AGENTS.md"
+  ],
+  "overrides": [
+    {
+      "files": [
+        "src/app/clientProviders.tsx",
+        "src/app/layout.tsx",
+        "src/lib/i18n/{dates,locale,server}.ts",
+        "src/server/sqlAuth.ts",
+        "src/db/runtime.ts",
+        "tests/clientData.test.ts"
+      ],
+      "options": {
+        "sortImports": false
+      }
+    }
+  ],
+  "printWidth": 80
+}
