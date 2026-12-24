@@ -22,7 +22,7 @@
     "drizzle-kit": "NODE_OPTIONS='--import tsx' loom env -- drizzle-kit --config=./drizzle.config.ts",
     "schema:gen": "loom db schema-gen",
     "check:production": "bun run check && loom check --production",
-    "test:browser": "loom env -- playwright test",
+    "test:browser": "NODE_OPTIONS=\"--network-family-autoselection-attempt-timeout=1000 $NODE_OPTIONS\" loom env -- playwright test",
     "i18n:extract": "bunx --package @lingui/cli lingui extract --clean",
     "i18n:compile": "bunx --package @lingui/cli lingui compile",
     "test:vitest": "bun run i18n:compile && vitest run",

@@ -59,10 +59,12 @@ Bun loads the shared Lingui transform via `tests/bun-preload.mjs`.
 Keep Playwright separate and run production scripts with Node.
 
 The browser harness refuses every database except the approved synthetic root.
-If DNS works but Node returns `ETIMEDOUT` during address selection, try
-`NODE_OPTIONS=--network-family-autoselection-attempt-timeout=7000` for that
-test invocation only. Verify the configured target, connection and TLS
-hostname first. Keep the fixture, TLS policy and Playwright timeouts intact.
+The browser task gives Node one second per address during automatic IPv4/IPv6
+selection. Node 24's shorter default can expire before a valid connection
+completes. Existing `NODE_OPTIONS` come last so an explicit setting wins.
+This applies only to this task and its children. For connection failures,
+verify the fixture target, DNS, TCP and TLS hostname before tuning the
+attempt. Keep TLS verification and Playwright timeouts intact.
 
 Its test-only Better Auth instance creates session cookies without adding
 production HTTP bypasses. `/dev-login` is separately opt-in, development-only
