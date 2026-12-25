@@ -5,6 +5,43 @@ const audience = "https://vercel.com/gadicc/myreiki/production-release";
 try {
   await writeVercelCliToken({
     env: process.env,
+    // Report only known protocol categories. Never log provider text or tokens.
+    async fetch(input, init) {
+      const response = await fetch(input, init);
+      if (String(input) === "https://api.vercel.com/login/oauth/token") {
+        const data = await response
+          .clone()
+          .json()
+          .catch(() => null);
+        const code = data?.error?.code ?? data?.error;
+        const reason =
+          data?.error_description ?? data?.error?.message ?? data?.message;
+        const known = [
+          "invalid_request",
+          "invalid_grant",
+          "unauthorized_client",
+          "access_denied",
+          "invalid_target",
+          "forbidden",
+          "invalid_token",
+          "unauthorized",
+          "not_authorized",
+          "invalid_client",
+        ];
+        console.log(
+          "CLI exchange",
+          response.status,
+          known.includes(code) ? code : "other",
+          "policy denial",
+          reason === "Not authorized.",
+          "credential present",
+          !!data?.access_token,
+          "lifetime type",
+          typeof data?.expires_in,
+        );
+      }
+      return response;
+    },
     policyId: process.env.VERCEL_CLI_POLICY_ID,
     audience,
     minimumLifetimeSeconds: 540,
