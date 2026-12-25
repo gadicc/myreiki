@@ -20,6 +20,10 @@ export default defineConfig({
   test: {
     include: ["tests/**/*.test.{ts,tsx}"],
     maxWorkers: 4,
+    // Keep the comparison runner within the checked installer’s cache directory.
+    fsModuleCachePath: fileURLToPath(
+      new URL("./node_modules/.cache/vitest", import.meta.url),
+    ),
     environment: "node",
   },
 });
