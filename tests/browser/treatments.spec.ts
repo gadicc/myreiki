@@ -1,6 +1,7 @@
 import superjson from "superjson";
 import type { Snapshot } from "../../src/data/model";
 import { expect, test } from "./fixtures";
+import { saveOnline } from "./save";
 
 test("treatment form, loaded body points, cloning and repeat spreadsheet import", async ({
   page,
@@ -24,7 +25,7 @@ test("treatment form, loaded body points, cloning and repeat spreadsheet import"
   };
   await page.goto("/practice/edit/new");
   await page.getByRole("textbox", { name: "Name", exact: true }).fill(practice);
-  await page.getByRole("button", { name: "Submit", exact: true }).click();
+  await saveOnline(page.getByRole("button", { name: "Submit", exact: true }));
   await expect(page).toHaveURL(/practice\/edit\/[a-f\d-]{36}$/);
   await settled();
   await page.goto("/client/edit/new");
@@ -32,7 +33,7 @@ test("treatment form, loaded body points, cloning and repeat spreadsheet import"
   await page
     .getByRole("textbox", { name: "First name", exact: true })
     .fill(client);
-  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await saveOnline(page.getByRole("button", { name: "Save", exact: true }));
   await expect(page).toHaveURL(/client\/edit\/[a-f\d-]{36}$/);
   await settled();
   await page.goto("/treatment/edit/new");
@@ -47,7 +48,7 @@ test("treatment form, loaded body points, cloning and repeat spreadsheet import"
   await page
     .getByRole("textbox", { name: "Notes", exact: true })
     .fill("Synthetic original 初回 🌱");
-  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await saveOnline(page.getByRole("button", { name: "Save", exact: true }));
   await expect(page).toHaveURL(/treatment\/edit\/[a-f\d-]{36}$/);
   await settled();
   const originalId = new URL(page.url()).pathname.split("/").at(-1)!;
@@ -58,7 +59,7 @@ test("treatment form, loaded body points, cloning and repeat spreadsheet import"
   await page
     .getByRole("textbox", { name: "Notes", exact: true })
     .fill("Synthetic clone 🌱");
-  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await saveOnline(page.getByRole("button", { name: "Save", exact: true }));
   await expect(page).toHaveURL(/treatment\/edit\/[a-f\d-]{36}$/);
   await settled();
   const cloneId = new URL(page.url()).pathname.split("/").at(-1)!;
@@ -82,7 +83,7 @@ test("treatment form, loaded body points, cloning and repeat spreadsheet import"
   await page
     .getByRole("textbox", { name: "Spreadsheet cells" })
     .fill(`2026-10-21\t${client}\t30\tself\tSynthetic paste 🌱`);
-  await page.getByRole("button", { name: "Save import" }).click();
+  await saveOnline(page.getByRole("button", { name: "Save import" }));
   await expect(
     page.getByText("1 treatments saved on this device.", { exact: true }),
   ).toBeVisible();

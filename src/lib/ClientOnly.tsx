@@ -12,5 +12,5 @@ export default function ClientOnly({
   }, []);
 
   if (!isClient) return null;
-  return <>{children}</>;
+  return children;
 }

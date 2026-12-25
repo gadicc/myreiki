@@ -6,13 +6,13 @@
     "dev": "bun run i18n:compile && next dev --port 3006",
     "build": "bun run i18n:compile && (next build && bun run pwa:build)",
     "start": "next start",
-    "lint": "bun scripts/require-bun.mjs && bun lint --no-script . && loom quality json --exclude public --exclude drizzle/meta",
+    "lint": "bun scripts/require-bun.mjs && bun lint --no-script . && loom quality json --exclude public --exclude drizzle/meta && loom quality bun-react",
     "test": "bun scripts/require-bun.mjs && bun run i18n:compile && bun test --isolate --parallel=4 --no-env-file",
     "test:watch": "bun scripts/require-bun.mjs && bun run i18n:compile && bun test --isolate --no-env-file --watch",
     "typecheck": "bun run i18n:compile && next typegen && tsc --noEmit --incremental false",
     "loom": "loom",
     "format": "bun scripts/require-bun.mjs && bun fmt --no-script --write .",
-    "check": "bun run lint && bun run format:check && bun run typecheck && bun run test && bun run loom:check",
+    "check": "bun run lint && bun run format:check && bun run typecheck && bun run test && bun run loom:check && loom quality bun-install vercel",
     "loom:check": "loom check",
     "pwa:build": "NO_UPDATE_NOTIFIER=1 node node_modules/@serwist/cli/dist/bin.mjs build serwist.config.mjs",
     "db:fixtures": "loom db fixtures",
@@ -26,13 +26,15 @@
     "i18n:extract": "bunx --package @lingui/cli lingui extract --clean",
     "i18n:compile": "bunx --package @lingui/cli lingui compile",
     "test:vitest": "bun run i18n:compile && vitest run",
-    "format:check": "bun scripts/require-bun.mjs && bun fmt --no-script --check ."
+    "format:check": "bun scripts/require-bun.mjs && bun fmt --no-script --check .",
+    "postinstall": "node scripts/check-install-policy.mjs",
+    "install:checked": "node scripts/check-install-policy.mjs --preflight && bun install --no-env-file --frozen-lockfile && node scripts/check-install-policy.mjs"
   },
   "dependencies": {
     "@emotion/cache": "^11.14.0",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
-    "@gadicc/loom": "2.8.0",
+    "@gadicc/loom": "2.11.0",
     "@hookform/resolvers": "6.0.0",
     "@mui/icons-material": "9.5.0",
     "@mui/material": "9.5.0",
@@ -88,7 +90,7 @@
     "serwist": "9.5.13",
     "tsx": "^4.23.1",
     "typescript": "5.9.3",
-    "vercel": "60.0.1",
+    "vercel": "69.0.0",
     "vitest": "5.0.5"
   },
   "browser": {
@@ -98,5 +100,9 @@
   "engines": {
     "node": ">=24 <25"
   },
-  "type": "module"
+  "type": "module",
+  "trustedDependencies": [
+    "esbuild",
+    "sharp"
+  ]
 }

@@ -137,6 +137,7 @@ export default function TreatmentsImport() {
         </TableHead>
         <TableBody>
           {preview.rows.map((row, index) => (
+            // oxlint-disable-next-line react/no-array-index-key -- Read-only spreadsheet positions include duplicate rows.
             <TableRow key={index}>
               <TableCell>{row.date.toISOString()}</TableCell>
               <TableCell>{row.clientName}</TableCell>

@@ -58,9 +58,10 @@ export default function TreatmentEdit() {
   const canonicalRecordId = useCanonicalRecordId("treatments", cloneId || _id);
   const existing = data.treatments.find((row) => row._id === canonicalRecordId);
   const { draft, acceptSaved } = useRecordDraft(existing);
+  const savedPracticeId = existing?.practiceId;
   React.useEffect(() => {
-    if (existing) setPracticeId(existing.practiceId);
-  }, [existing?.practiceId, setPracticeId]);
+    if (savedPracticeId !== undefined) setPracticeId(savedPracticeId);
+  }, [savedPracticeId, setPracticeId]);
   const { clientId, ClientSelect } = useClientId({
     initialClientId: existing?.clientId,
   });

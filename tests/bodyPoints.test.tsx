@@ -49,10 +49,11 @@ it("renders points arriving after load and emits edits against the current treat
       treatmentId={clonedId}
     />,
   );
-  fireEvent.keyDown(
-    screen.getByRole("button", { name: "Add back body point" }),
-    { key: "Enter" },
-  );
+  // A native button emits a zero-detail click for keyboard activation.
+  // The browser treatment test exercises the actual Enter key.
+  fireEvent.click(screen.getByRole("button", { name: "Add back body point" }), {
+    detail: 0,
+  });
   const result = onChange.mock.calls[0][0];
   expect(result.front).toEqual([clonedPoint]);
   expect(result.back[0]).toMatchObject({

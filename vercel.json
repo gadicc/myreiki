@@ -9,7 +9,19 @@
   "headers": [
     {
       "source": "/api/:path*",
-      "headers": [{ "key": "Cache-Control", "value": "private, no-store" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store"
+        }
+      ]
     }
-  ]
+  ],
+  "installCommand": "sh scripts/vercel-bun150.sh run install:checked",
+  "buildCommand": "sh scripts/vercel-bun150.sh run build",
+  "build": {
+    "env": {
+      "ENABLE_EXPERIMENTAL_COREPACK": "0"
+    }
+  }
 }

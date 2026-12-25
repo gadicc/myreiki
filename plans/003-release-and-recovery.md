@@ -13,19 +13,20 @@ pristine import against an active database accepting new work.
 
 The approved Vercel team is `wastelands-jp`, project `myreiki`; functions and Neon
 are colocated in Singapore. `vercel.json` disables automatic `main` deployments.
-The app-owned GitHub workflow uses a frozen Bun install, Node 24, project-scoped
-Vercel preparation, metadata-backed placeholders, artifact scanning, staging
+The app-owned GitHub workflow uses a frozen Bun install, Node 24, short-lived CLI
+OIDC credentials, metadata-backed placeholders, artifact scanning, staging
 with `--skip-domain`, migration validation, migrations, staged readiness, exact
 promotion and public alias/readiness verification. Actions are pinned by SHA.
 
-The deployment path requires `MYREIKI_PRODUCTION_RELEASE_ENABLED=true` and is
-currently **disabled**. The main-only `oidc-smoke` dispatch independently checks
-the current immutable live artifact without deploying, migrating or promoting.
-The historical pre-import `credential-smoke` mode was removed after database
-activation; its bootstrap run `39600941271` remains part of the cutover evidence.
-Loom configured a main-only GitHub `Production` environment and a project-scoped
-Vercel credential expiring 19 January 2027; project access and denial of team-level
-access were verified. The direct migration secret and role metadata remain there.
+The pre-import enablement flag was retired with the cutover workflow.
+The [current release controls](../README.md#release-identity-and-cutover)
+use staged Actions on main pushes. Set the repository variable
+`MYREIKI_PRODUCTION_RELEASE_PAUSED=true` before pushing to hold new releases.
+The default `oidc-smoke` dispatch does not deploy, migrate or promote.
+The historical bootstrap run `39600941271` predates activation.
+The stored project credential has a recorded expiry of 19 January 2027.
+Verify its retirement after the first successful CLI OIDC promotion.
+Retain the direct migration secret and role metadata in `Production`.
 
 Separate Production/Preview auth signing keys, the Production origin and import
 fingerprint are configured in Vercel. Recovery keys are owner-only under

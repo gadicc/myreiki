@@ -30,9 +30,10 @@ export default function ClientEdit() {
   const canonicalRecordId = useCanonicalRecordId("clients", _id);
   const existing = data.clients.find((row) => row._id === canonicalRecordId);
   const { draft, acceptSaved } = useRecordDraft(existing);
+  const savedPracticeId = existing?.practiceId;
   React.useEffect(() => {
-    if (existing) setPracticeId(existing.practiceId);
-  }, [existing?.practiceId, setPracticeId]);
+    if (savedPracticeId !== undefined) setPracticeId(savedPracticeId);
+  }, [savedPracticeId, setPracticeId]);
 
   const {
     handleSubmit,

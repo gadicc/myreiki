@@ -10,7 +10,7 @@ const origin = "http://127.0.0.1:3011";
 export const test = base.extend<{
   login: (identity?: "A" | "B") => Promise<void>;
 }>({
-  login: async ({ context, page }, use) => {
+  login: async ({ context, page }, provideLogin) => {
     const url = process.env.DATABASE_URL_UNPOOLED;
     if (!url || !process.env.BETTER_AUTH_SECRET)
       throw new Error(
@@ -36,7 +36,7 @@ export const test = base.extend<{
       ...factory.options,
       plugins: [...factory.options.plugins, testUtils()],
     });
-    await use(async (identity = "A") => {
+    await provideLogin(async (identity = "A") => {
       const email = `myreiki-browser-${identity.toLowerCase()}@example.test`;
       const [owner] = await database
         .insert(user)

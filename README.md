@@ -21,11 +21,11 @@ See [production acceptance](plans/008-production-acceptance.md),
 
 The release workflow uses GitHub OIDC Trusted Sources for protected
 HTTP checks, with a read-only `oidc-smoke` operation separate from deployment.
-Live identity acceptance passed and the old persistent bypass is retired. See
+Live HTTP identity acceptance passed and the old persistent bypass is retired. See
 [OIDC implementation and acceptance](plans/009-oidc-implementation.md).
 
 ```sh
-bun install --frozen-lockfile --ignore-scripts
+bun run install:checked
 bun run loom init
 bun run dev
 ```
@@ -46,7 +46,7 @@ PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/chromium bun run test:browser
 
 Use `bun run format` before `bun run check`. The gate includes `bun run lint`
 and `bun run format:check`. The lint script uses `loom quality json` to check
-JSON and JSONC for duplicate keys. After `bun run schema:gen` format generated
+JSON and JSONC for duplicate keys. The React probe enforces Hooks, accessibility and Next.js regressions. Review changes to the esbuild and sharp lifecycle allowlist and compare bootstrap scripts with the installed Loom package. After `bun run schema:gen` format generated
 TypeScript and inspect its diff. For VS Code install the recommended Simple
 LSP Client, ensure Bun 1.5.0 is on the editor PATH and reload. Save uses
 `bun fmt` on the whole file. Use the **Bun: lint** task for Problems.
@@ -96,13 +96,13 @@ compiled before development, validation and builds. See
 Drizzle schemas are in `src/db/schema`; use `bun run db:generate` and
 `bun run schema:gen`. Migrations require `pg_uuidv7`. The app's pg adapter
 verifies Neon TLS and required SCRAM channel binding. The app-owned `db:migrate` uses this same transport; its intentional Loom task
-override is advisory. Protected migration credentials and the complete staged
-production release path are verified.
-
-Production releases remain explicitly gated. The one-time release enablement
-was removed after successful cutover; future approved releases must enable it
-for their run and remove it afterward. Automatic Vercel deployments from `main` are
-fenced by `vercel.json`. Production auth/data routes also require the exact
+override is advisory. The initial data import is complete.
+Pushes to `main` use the staged Actions release. Set the **repository**
+variable `MYREIKI_PRODUCTION_RELEASE_PAUSED=true` before a maintenance
+window to pause new promotions. It does not cancel work already running.
+The default manual `oidc-smoke` stays read-only while paused. The manual
+`release` option respects the pause too. Keep direct Vercel Git deployment
+disabled for `main`. Production auth/data routes also require the exact
 completed import receipt. Passing local checks alone does not activate production.
 
 MongoDB remains a development dependency for backup inventory/import tools.
@@ -111,3 +111,37 @@ contains no files collection or domain attachment references; no object-store
 recovery claim is made.
 
 Copyright (c) 2024 Gadi Cohen. [MIT Licensed](LICENSE.txt).
+
+## Release identity and cutover
+
+Before the first push to `main`, use the `loom-release-oidc` skill. Review a
+single-project CLI policy for `gadicc/myreiki`, its immutable repository ID,
+`refs/heads/main`, the exact `.github/workflows/release.yml` workflow ref
+and GitHub environment `Production`. Use the CLI audience
+`https://vercel.com/gadicc/myreiki/production-release`.
+Use ten-minute access tokens. Review production pull, env listing, build,
+deploy, promote and the derived project, deployment and alias reads.
+Set `VERCEL_CLI_POLICY_ID` in the GitHub `Production` environment alongside
+`VERCEL_ORG_ID` and `VERCEL_PROJECT_ID`. Never supply a stored token as fallback.
+
+Keep the existing production HTTP rule. The old HTTP bypass is already retired.
+For a smoke-only first push, set the repository pause variable before merging.
+After the allowed and denied checks pass, clear the pause and dispatch
+`release` against the reviewed head of `main`.
+Preserve the dedicated Neon role, SQL import receipt and recovery procedures.
+
+Use the default manual `oidc-smoke` operation to test identity without deployment.
+A push to `main` can deploy. Check staged readiness, migration, promotion and
+canonical results, then verify the recovery path. Inventory all other users
+of the old GitHub `VERCEL_TOKEN` and its issuer token before retiring both.
+Match the issuer token against `LOOM_VERCEL_TOKEN_ID` and
+`LOOM_VERCEL_TOKEN_SCOPE` in `Production`. After revocation, remove those
+two variables and `LOOM_VERCEL_TOKEN_EXPIRES_AT`.
+Re-run `oidc-smoke` after cleanup. Keep migration and runtime secrets separate.
+
+Treat every script and dependency in the release job as privileged. The
+external production build needs the pulled settings. Its job can also request
+an identity. Review lockfile, build script and workflow changes before
+merging. Do not save the production cache or upload the settings as artifacts.
+A failed promotion may still have moved a domain. Inspect the final alias
+verification and the actual production deployment before retrying.

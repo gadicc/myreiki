@@ -274,7 +274,7 @@ function Diagram({
   const popoverId = anchorEl ? "point-popover" : undefined;
 
   function onClick(event: React.MouseEvent<HTMLElement>) {
-    const target = event.currentTarget as HTMLDivElement;
+    const target = event.currentTarget;
     const rect = target.getBoundingClientRect();
     // the +2 is to correct the pointer offset
     // (target click is slightly offset from index finger of pointer)
@@ -337,25 +337,32 @@ function Diagram({
         cursor: "pointer",
         WebkitTapHighlightColor: "transparent",
       }}
-      role="button"
-      tabIndex={0}
-      aria-label={
-        name === "front"
-          ? i18n._(msg`Add front body point`)
-          : i18n._(msg`Add back body point`)
-      }
-      onClick={onClick}
-      onKeyDown={(event) => {
-        if (
-          event.target === event.currentTarget &&
-          (event.key === "Enter" || event.key === " ")
-        ) {
-          event.preventDefault();
-          addPoint(0.5, 0.5);
-        }
-      }}
     >
-      <Component width="100%" height={undefined} />
+      <button
+        type="button"
+        style={{
+          position: "absolute",
+          inset: 0,
+          width: "100%",
+          height: "100%",
+          padding: 0,
+          border: 0,
+          background: "transparent",
+          cursor: "pointer",
+        }}
+        aria-label={
+          name === "front"
+            ? i18n._(msg`Add front body point`)
+            : i18n._(msg`Add back body point`)
+        }
+        onClick={(event) => {
+          if (event.detail === 0) addPoint(0.5, 0.5);
+          else onClick(event);
+        }}
+      />
+      <div style={{ pointerEvents: "none" }}>
+        <Component width="100%" height={undefined} />
+      </div>
       <div
         style={{
           top: 0,
@@ -363,13 +370,22 @@ function Diagram({
           width: "100%",
           height: "100%",
           containerType: "size",
+          pointerEvents: "none",
           position: "absolute",
         }}
       >
         {points.map((p, i) => (
-          <div
-            key={i}
+          <button
+            type="button"
+            key={p._id}
             style={{
+              pointerEvents: "auto",
+              fontFamily: "inherit",
+              color: "inherit",
+              background: "transparent",
+              padding: 0,
+              border: 0,
+              cursor: "pointer",
               position: "absolute",
               borderRadius: "50%",
               textAlign: "center",
@@ -383,7 +399,7 @@ function Diagram({
             onClick={(e) => onClickPoint(e, p)}
           >
             {name[0].toUpperCase() + (i + 1)}
-          </div>
+          </button>
         ))}
       </div>
       <PointPopper

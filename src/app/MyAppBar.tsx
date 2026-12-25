@@ -38,6 +38,7 @@ import {
   Toolbar,
   Typography,
 } from "@mui/material";
+import Image from "next/image";
 import NextLink from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import * as React from "react";
@@ -118,10 +119,15 @@ export default function MyAppBar() {
       <Typography variant="h6" sx={{ my: 2, ml: 4 }}>
         <div style={{ position: "relative", paddingLeft: 28 }}>
           <Trans>
-            <img
+            <Image
+              alt=""
+              width={192}
+              height={192}
+              unoptimized
               src="/favicons/android-chrome-192x192.png"
               style={{
                 height: "1.8em",
+                width: "auto",
                 marginRight: "5px",
                 position: "absolute",
                 left: -20,

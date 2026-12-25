@@ -17,7 +17,9 @@
     ".loom/**",
     "node_modules/**",
     ".next/**",
-    "AGENTS.md"
+    "AGENTS.md",
+    "scripts/check-install-policy.mjs",
+    "scripts/vercel-bun150.sh"
   ],
   "overrides": [
     {
